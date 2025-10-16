@@ -1,0 +1,160 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Chelswear | Shirts Landing{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: #f4f4f8;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+    .navbar {
+        width: 100%;
+        background: #231f20;
+        padding: 1.2em 0.5em;
+        border-radius: 0 0 16px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 2em;
+        box-shadow: 0 2px 8px rgba(146,39,143,0.07);
+        border-bottom: 2px solid #92278f;
+    }
+    .navbar-logo {
+        color: #92278f;
+        font-size: 1.7em;
+        font-weight: 700;
+        margin-left: 2em;
+        letter-spacing: 1px;
+        text-decoration: none;
+    }
+    .navbar-menu {
+        display: flex;
+        gap: 2em;
+        margin-right: 2em;
+    }
+    .navbar-menu a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.1em;
+        padding: 0.5em 1em;
+        border-radius: 6px;
+        transition: background 0.2s;
+    }
+    .navbar-menu a:hover {
+        background: #92278f;
+        color: #fff;
+    }
+    .landing-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(146,39,143,0.10);
+        border: 2px solid #92278f;
+        min-height: 600px;
+        padding: 2.5em 2em;
+        text-align: center;
+    }
+    .landing-title {
+        color: #92278f;
+        font-size: 2.5em;
+        font-weight: 700;
+        margin-bottom: 0.5em;
+    }
+    .landing-desc {
+        color: #231f20;
+        font-size: 1.2em;
+        margin-bottom: 2em;
+    }
+    .shirts-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2em;
+        justify-content: center;
+        margin-bottom: 2em;
+    }
+    .shirt-card {
+        background: #f9f9fb;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(146,39,143,0.07);
+        padding: 1em;
+        width: 180px;
+        text-align: center;
+        border: 1px solid #92278f;
+    }
+    .shirt-card img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 0.7em;
+        background: #fff;
+    }
+    .shirt-card h3 {
+        color: #92278f;
+        font-size: 1.1em;
+        margin-bottom: 0.3em;
+    }
+    .shirt-card p {
+        color: #231f20;
+        font-size: 0.95em;
+        margin-bottom: 0.5em;
+    }
+    .shop-btn {
+        background: #92278f;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.7em 1.5em;
+        font-size: 1em;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+        box-shadow: 0 2px 8px rgba(146,39,143,0.10);
+        margin-top: 1em;
+    }
+    .shop-btn:hover {
+        background: #7a1f6b;
+    }
+</style>
+
+<div class="navbar">
+    <a href="#" class="navbar-logo">Chelswear</a>
+    <div class="navbar-menu">
+        <a href="#">Home</a>
+        <a href="#">Shirts</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+<div class="landing-container">
+    <div class="landing-title">Discover Our Shirt Collection</div>
+    <div class="landing-desc">
+        Elevate your style with Chelswear's premium shirts.<br>
+        Designed for comfort, crafted for confidence.<br>
+        Explore our latest arrivals and find your perfect fit!
+    </div>
+    <div class="shirts-gallery">
+        <div class="shirt-card">
+            <img src="{{ asset('Images/shirt1.jpg') }}" alt="Classic White Shirt"/>
+            <h3>Classic White Shirt</h3>
+            <p>Timeless elegance for any occasion.</p>
+            <button class="shop-btn">Shop Now</button>
+        </div>
+        <div class="shirt-card">
+            <img src="{{ asset('Images/shirt2.jpg') }}" alt="Casual Blue Shirt"/>
+            <h3>Casual Blue Shirt</h3>
+            <p>Relaxed fit, perfect for everyday wear.</p>
+            <button class="shop-btn">Shop Now</button>
+        </div>
+        <div class="shirt-card">
+            <img src="{{ asset('Images/shirt3.jpg') }}" alt="Patterned Shirt"/>
+            <h3>Patterned Shirt</h3>
+            <p>Make a statement with bold patterns.</p>
+            <button class="shop-btn">Shop Now</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

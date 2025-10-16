@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello LoginController!{% endblock %}
+
+{% block body %}
+<style>
+
+ 
+    .login-wrapper {
+        margin: 2em auto;
+        max-width: 400px;
+        background: #231f20;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+        padding: 2em 2em 2em 2em;
+        text-align: center;
+        border: 2px solid #92278f;
+    }
+    .login-wrapper h1 {
+        color: #92278f;
+        margin-bottom: 1em;
+    }
+    .login-wrapper img {
+        max-width: 180px;
+        margin-bottom: 1.5em;
+    }
+    .login-form input[type="text"],
+    .login-form input[type="password"] {
+        width: 90%;
+        padding: 0.7em;
+        margin-bottom: 1em;
+        border: 1px solid #92278f;
+        border-radius: 6px;
+        background: #fff;
+        color: #231f20;
+        font-size: 1em;
+    }
+    .login-form button {
+        width: 95%;
+        padding: 0.7em;
+        background: #92278f;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 1em;
+        cursor: pointer;
+        margin-top: 0.5em;
+        transition: background 0.2s;
+    }
+    .login-form button:hover {
+        background: #7a1f6b;
+    }
+</style>
+
+<div class="login-wrapper">
+    <img src="{{asset('images/Primary Logo RichelFINAL.png ')}}"  />
+    <h1>Login</h1>
+    <form class="login-form" method="post">
+        <input type="text" name="_username" placeholder="Username" required />
+        <input type="password" name="_password" placeholder="Password" required />
+        <button type="submit">Sign In</button>
+    </form>
+</div>
+{% endblock %}

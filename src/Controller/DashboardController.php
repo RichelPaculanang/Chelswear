@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Controller;
+
+use App\Repository\ProductRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class DashboardController extends AbstractController
+{
+    #[Route('/dashboard', name: 'app_dashboard')]
+    public function index(ProductRepository $productRepository): Response
+    {
+        // Get all products
+        $products = $productRepository->findAll();
+
+        // Get product count
+        $totalProducts = $productRepository->count([]);
+
+        return $this->render('dashboard/index.html.twig', [
+            'products' => $products,
+            'totalProducts' => $totalProducts,
+        ]);
+    }
+}

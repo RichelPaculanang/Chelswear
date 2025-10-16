@@ -1,0 +1,230 @@
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Keep sidebar and main content side-by-side */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #231f20;
+    min-height: 100vh;
+    display: flex; /* ✅ allows sidebar and content to align horizontally */
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: #2a2627;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    border-right: 2px solid #3a3536;
+    display: flex;
+    flex-direction: column; /* ✅ navlinks stack vertically */
+}
+
+.sidebar .logo {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #92278f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column; /* ✅ ensures links are in column form */
+    gap: 8px;
+}
+
+.sidebar a {
+    color: #a0a0a0;
+    text-decoration: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    border: 2px solid transparent;
+}
+
+.sidebar a:hover {
+    color: #92278f;
+    background: rgba(146, 39, 143, 0.1);
+    border-color: #92278f;
+    transform: translateX(5px);
+}
+
+.sidebar a.active {
+    background: #92278f;
+    color: white;
+    border-color: #92278f;
+    box-shadow: 0 4px 20px rgba(146, 39, 143, 0.4);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px; /* ✅ makes space for fixed sidebar */
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* ✅ spaces out each dashboard section */
+}
+
+.header {
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* ✅ responsive grid */
+    gap: 20px;
+}
+
+/* Stats Card */
+.stats-card {
+    background: linear-gradient(135deg, #92278f 0%, #6b1f68 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(146, 39, 143, 0.3);
+    border: 2px solid #a52fa1;
+}
+
+.stats-card h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stats-card .number {
+    font-size: 48px;
+    font-weight: 800;
+    color: white;
+}
+
+.stats-card.secondary {
+    background: linear-gradient(135deg, #2a2627 0%, #3a3536 100%);
+    border-color: #4a4546;
+}
+
+/* Welcome Section */
+.welcome-section {
+    background: #2a2627;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid #3a3536;
+    color: #ffffff;
+}
+
+/* Quick Actions */
+.quick-actions {
+    background: #2a2627;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid #3a3536;
+}
+
+.quick-actions h2 {
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* ✅ grid layout */
+    gap: 15px;
+}
+
+.action-btn {
+    background: rgba(146, 39, 143, 0.1);
+    border: 2px solid #92278f;
+    color: #92278f;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.action-btn:hover {
+    background: #92278f;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(146, 39, 143, 0.4);
+}
+
+/* Analytics Section */
+.analytics-section {
+    background: #2a2627;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid #3a3536;
+}
+
+.analytics-section h2 {
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* ✅ grid for charts */
+    gap: 20px;
+}
+
+.chart-card {
+    background: #231f20;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #3a3536;
+    min-height: 350px;
+}
+
+.chart-card h3 {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.chart-card canvas {
+    max-height: 280px;
+}

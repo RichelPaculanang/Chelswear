@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Product{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: #f4f4f8;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+    .new-product-container {
+        max-width: 500px;
+        margin: 2.5em auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(146,39,143,0.10);
+        border: 2px solid #92278f;
+        padding: 2.5em 2em 2em 2em;
+        text-align: center;
+    }
+    .new-product-container h1 {
+        color: #92278f;
+        font-size: 2em;
+        font-weight: 700;
+        margin-bottom: 1.5em;
+    }
+    .back-link {
+        display: inline-block;
+        margin-top: 1.5em;
+        color: #92278f;
+        background: #f9f9fb;
+        border: 1px solid #92278f;
+        border-radius: 8px;
+        padding: 0.6em 1.3em;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.2s, color 0.2s;
+    }
+    .back-link:hover {
+        background: #92278f;
+        color: #fff;
+    }
+</style>
+
+<div class="new-product-container">
+    <h1>Create new Product</h1>
+
+    {{ include('product/_form.html.twig') }}
+
+    <a href="{{ path('app_product_index') }}" class="back-link">Back to list</a>
+</div>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: #f4f4f8;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    .product-show-container {
+        max-width: 500px;
+        margin: 2.5em auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(146,39,143,0.10);
+        border: 2px solid #92278f;
+        padding: 2.5em 2em 2em 2em;
+        text-align: center;
+    }
+
+    .product-show-container h1 {
+        color: #92278f;
+        font-size: 2em;
+        font-weight: 700;
+        margin-bottom: 1.5em;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 2em;
+        background: #f9f9fb;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(146,39,143,0.07);
+    }
+
+    .table th, .table td {
+        padding: 1em;
+        text-align: left;
+    }
+
+    .table th {
+        background: #92278f;
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.1em;
+        width: 30%;
+    }
+
+    .table td {
+        color: #231f20;
+        font-size: 1em;
+        background: #fff;
+    }
+
+    .action-links {
+        margin-top: 1.5em;
+        display: flex;
+        justify-content: center;
+        gap: 1em;
+        flex-wrap: wrap;
+    }
+
+    .action-link,
+    .delete-btn {
+        display: inline-block;
+        background: #92278f;
+        color: #fff;
+        border-radius: 8px;
+        padding: 0.6em 1.3em;
+        text-decoration: none;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .action-link:hover,
+    .delete-btn:hover {
+        background: #7a1f6b;
+        transform: scale(1.05);
+        color: #fff;
+    }
+
+    form {
+        display: inline;
+        margin: 0;
+    }
+</style>
+
+<div class="product-show-container">
+    <h1>Product</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ product.id }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ product.name }}</td>
+            </tr>
+            <tr>
+                <th>Price</th>
+                <td>${{ product.price|number_format(2) }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="action-links">
+        <a href="{{ path('app_product_index') }}" class="action-link">Back to list</a>
+        <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="action-link">Edit</a>
+
+        <form method="post" action="{{ path('app_product_delete', {'id': product.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+            <button class="delete-btn">Delete</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

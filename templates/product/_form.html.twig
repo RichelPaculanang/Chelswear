@@ -1,0 +1,53 @@
+<style>
+.product-form-container {
+    max-width: 400px;
+    margin: 2em auto;
+    background: #f9f9fb;
+    border: 2px solid #92278f;
+    border-radius: 12px;
+    padding: 2em 1.5em;
+    box-shadow: 0 2px 12px rgba(146,39,143,0.10);
+    font-family: 'Roboto', Arial, sans-serif;
+}
+.product-form-container label {
+    color: #92278f;
+    font-weight: 600;
+    margin-bottom: 0.3em;
+    display: block;
+}
+.product-form-container input,
+.product-form-container select,
+.product-form-container textarea {
+    width: 100%;
+    padding: 0.7em;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    background: #fff;
+    color: #231f20;
+    margin-bottom: 1.2em;
+}
+.product-form-container .btn {
+    background: #92278f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7em 1.5em;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5em;
+    width: 100%;
+}
+.product-form-container .btn:hover {
+    background: #7a1f6b;
+}
+</style>
+
+<div class="product-form-container">
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn">{{ button_label|default('Save') }}</button>
+    {{ form_end(form) }}
+</div>

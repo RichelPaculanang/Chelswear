@@ -1,0 +1,269 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Orders index{% endblock %}
+
+{% block body %}
+<style>
+    .container {
+        display: flex;
+        min-height: 100vh;
+        background: #f4f4f8;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 240px;
+        background: #231f20;
+        color: #fff;
+        padding: 2rem 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+    }
+
+    .sidebar .logo {
+        font-size: 1.4rem;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        color: #92278f;
+    }
+
+    .sidebar nav a {
+        display: block;
+        color: #fff;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        margin-bottom: 0.5rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+        background: #92278f;
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-left: 260px; /* leave space for sidebar */
+        padding: 2rem;
+        max-width: 1200px; /* 💡 wider content area */
+        width: 95%;
+        background: #fff;
+        border-radius: 20px;
+        margin-top: 2rem;
+        margin-right: auto;
+        margin-left: auto; /* centers content */
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #231f20;
+    }
+
+    .welcome-section {
+        margin-bottom: 2rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+    }
+
+    .stats-card {
+        background: #92278f;
+        color: #fff;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .stats-card.secondary {
+        background: #6b1f68;
+    }
+
+    .number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-top: 0.5rem;
+    }
+
+    .quick-actions {
+        margin-top: 2rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .action-btn {
+        background: #92278f;
+        color: #fff;
+        padding: 0.8rem 1.2rem;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: background 0.3s;
+    }
+
+    .action-btn:hover {
+        background: #6b1f68;
+    }
+
+    .analytics-section {
+        margin-top: 2rem;
+    }
+
+    .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .chart-card {
+        background: #231f20;
+        color: #fff;
+        border-radius: 15px;
+        padding: 1rem;
+        height: 300px;
+    }
+
+    canvas {
+        width: 100%;
+        height: 250px !important;
+    }
+</style>
+
+<div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="logo">📊 DashBoard</div>
+            <nav>
+                <a href="{{ path('app_dashboard') }}" class="active">📈 Dashboard</a>
+                <a href="{{ path('app_product_index') }}">📦 Products</a>
+                <a href="{{ path('app_customer_index') }}">👥 Customers</a>
+                <a href="{{ path('app_orders_index') }}">📋 Orders</a>
+                <a href="#">📊 Analytics</a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header">
+            <h1>Dashboard Overview</h1>
+        </div>
+
+        <div class="welcome-section">
+            <h2>Welcome Back! 👋</h2>
+            <p>Here's what's happening with your store today. Manage your products, track orders, and monitor your business performance.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stats-card">
+                <h2>Total Products</h2>
+                <div class="number">{{ products|length }}</div>
+            </div>
+            <div class="stats-card secondary">
+                <h2>Total Orders</h2>
+                <div class="number">0</div>
+            </div>
+            <div class="stats-card secondary">
+                <h2>Customers</h2>
+                <div class="number">0</div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-buttons">
+                <a href="{{ path('app_product_index') }}" class="action-btn">📦 View Products</a>
+                <a href="#" class="action-btn">➕ Add Product</a>
+                <a href="#" class="action-btn">📋 View Orders</a>
+                <a href="#" class="action-btn">📊 Analytics</a>
+            </div>
+        </div>
+
+        <div class="analytics-section">
+            <h2>Analytics Overview</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Sales Trend</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Product Categories</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<script>
+    // Sales Trend Chart
+    const salesCtx = document.getElementById('salesChart').getContext('2d');
+    new Chart(salesCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Sales',
+                data: [12, 19, 15, 25, 22, 30, 28],
+                borderColor: '#92278f',
+                backgroundColor: 'rgba(146, 39, 143, 0.1)',
+                tension: 0.4,
+                fill: true,
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#ffffff' } } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#a0a0a0' } },
+                x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#a0a0a0' } }
+            }
+        }
+    });
+
+    // Product Categories Chart
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['T-Shirts', 'Shirts', 'Accessories', 'Others'],
+            datasets: [{
+                data: [45, 30, 15, 10],
+                backgroundColor: ['#92278f', '#6b1f68', '#a52fa1', '#4a4546'],
+                borderColor: '#231f20',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#ffffff', padding: 15 }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

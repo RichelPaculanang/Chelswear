@@ -1,0 +1,195 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product index{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: #f4f4f8;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    .product-index-container {
+        max-width: 900px;
+        margin: 2em auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(146,39,143,0.10);
+        border: 2px solid #92278f;
+        padding: 2em 2em 2.5em 2em;
+    }
+
+    .product-index-container h1 {
+        color: #92278f;
+        font-size: 2.2em;
+        font-weight: 700;
+        margin-bottom: 1.2em;
+        text-align: center;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 2em;
+        background: #f9f9fb;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(146,39,143,0.07);
+    }
+
+    .table th, .table td {
+        padding: 1em;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    .table th {
+        background: #92278f;
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.1em;
+    }
+
+    .table tr:nth-child(even) {
+        background: #f4eaf7;
+    }
+
+    .table tr:nth-child(odd) {
+        background: #fff;
+    }
+
+    .table td {
+        color: #231f20;
+        font-size: 1em;
+        max-width: 260px;
+        word-break: break-word;
+    }
+
+    .description-cell {
+        font-style: italic;
+        color: #7a1f6b;
+        font-size: 0.98em;
+        max-width: 260px;
+        white-space: pre-line;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .table td:nth-child(5) {
+        min-width: 80px;
+        white-space: nowrap;
+    }
+
+    .action-links {
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        justify-content: center;
+    }
+
+    .action-links a,
+    .action-links .btn {
+        background: #92278f;
+        color: #fff;
+        border-radius: 6px;
+        width: 90px;
+        height: 38px;
+        font-weight: 500;
+        font-size: 0.95em;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s, transform 0.1s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(146,39,143,0.15);
+    }
+
+    .action-links a:hover,
+    .action-links .btn:hover {
+        background: #7a1f6b;
+        transform: scale(1.05);
+    }
+
+    .action-links .btn {
+        background: #c62828;
+    }
+
+    .action-links .btn:hover {
+        background: #a31e1e;
+    }
+
+    .action-links form {
+        display: inline;
+        margin: 0;
+    }
+
+    .create-btn {
+        display: inline-block;
+        background: #92278f;
+        color: #fff;
+        border-radius: 8px;
+        padding: 0.7em 1.5em;
+        font-size: 1.1em;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.2s;
+        box-shadow: 0 2px 8px rgba(146,39,143,0.10);
+        margin-top: 1em;
+    }
+
+    .create-btn:hover {
+        background: #7a1f6b;
+    }
+</style>
+
+<div class="product-index-container">
+    <h1>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="#92278f" style="vertical-align:middle;margin-right:10px;">
+            <path d="M12 2c-1.1 0-2 .9-2 2v1.09c-1.16.41-2.23 1.02-3.13 1.81l-3.87 3.36c-.41.36-.48.99-.12 1.4.36.41.99.48 1.4.12l.72-.62V20c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V9.16l.72.62c.41.36 1.04.29 1.4-.12.36-.41.29-1.04-.12-1.4l-3.87-3.36C16.23 5.11 15.16 4.5 14 4.09V4c0-1.1-.9-2-2-2zm-4 6.25V20h8V8.25c-.62-.23-1.28-.37-2-.37s-1.38.14-2 .37z"/>
+        </svg>
+        Product index
+    </h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Size</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td class="description-cell">
+                    {{ product.description|length > 80 ? product.description|slice(0, 80) ~ '...' : product.description }}
+                </td>
+                <td>{{ product.size }}</td>
+                <td>${{ product.price|number_format(2) }}</td>
+                <td class="action-links">
+                    <a href="{{ path('app_product_show', {'id': product.id}) }}">Show</a>
+                    <a href="{{ path('app_product_edit', {'id': product.id}) }}">Edit</a>
+                    <form method="post" action="{{ path('app_product_delete', {'id': product.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+                        <button class="btn">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" style="text-align:center;">No records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_product_new') }}" class="create-btn">+ Create new</a>
+</div>
+{% endblock %}
